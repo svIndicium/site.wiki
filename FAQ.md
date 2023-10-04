@@ -1,21 +1,22 @@
-Const x = ref()
-Is dus eigenlijk geen constante. En vergeet er niet .value achter te zetten soms.
-Oh en install de vue extentie / vs code addon
 
-Doet TS moeilijk?
+
+_TS doet moeilijk?_
 Probeer het op te lossen en vraag het anders als je er niet uitkomt.
 vreemde oplossingen om TS tevreden te stellen zijn waarschijnlijk niet nodig.
 Als je een JSON hebt maar je hebt niet de bijbehorende interface kan je [je deze site gebruiken om van je JSON een TS interface te maken](https://transform.tools/json-to-typescript).
 
-_Vue moeilijk?_
+_Is Vue moeilijk?_
 Dat is het niet. Mocht je denken dat het nog even teveel is, pak er dan een tutorial bij of probeer wat te veranderen in de code en dan te kijken wat er geurt. Let wel op dat je de recente documentatie pakt. Vue 2 en vuex zijn verouderd dus pak Vue 3 composition api met pinia.
-
-_Moet ik van de content json gebruik maken?_
-Liever niet. Je kan als je fan bent het als const bovenin het het script zetten. Voor de v-for statements.
 
 _Wanner class="" en wanneer :class=""?_
 :als het een variabele is van je code. dus niet letterlijk de string
 
+_Const x = ref()_
+Is dus eigenlijk geen constante. En vergeet er niet .value achter te zetten.
+De pinia store is altijd reactief dus dan zet je er geen .value achter
+
+_Hoe zit het met de : in de template?_
+Als je iets hebt zoals <p :class="x" class='x'></p> is het met : de waarde zoals je hebt gedefinieerd in je <script setup>
 ```
 var x = "hello"
 class="x" -> class=X.
