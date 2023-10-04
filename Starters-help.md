@@ -1,3 +1,5 @@
+
+
 ### Het ophalen van de Git repository van GitHub:
 
 1. Log in op je GitHub account en navigeer naar de repository van studievereniging Indicium.
@@ -5,6 +7,8 @@
 
 ### Het instellen van je ontwikkelomgeving:
 
+0. Als je nog geen Node.js (NPM) hebt download en installeer deze dan. [van de node js website](https://nodejs.org/en/download/)
+Kies dan voor de LTS versie. 18 LTS is prima
 1. Installeer [VS Code](https://code.visualstudio.com/) als je deze nog niet hebt.
 2. Open VS Code en druk op Ctrl+Shift+P (of Cmd+Shift+P op macOS) om het Command Palette te openen.
 3. Typ "Git: Clone" en selecteer deze optie. Plak de gekopieerde URL van de repository en druk op Enter.
