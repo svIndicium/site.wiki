@@ -25,6 +25,7 @@ Kies dan voor de LTS versie. 18 LTS is prima
 2. Typ een korte en duidelijke beschrijving van je wijzigingen in het invoerveld bovenaan en klik op de vinkjes om de wijzigingen te bevestigen.
 3. Klik op de drie puntjes bovenaan het Source Control paneel en selecteer "Push". Hierdoor worden je wijzigingen naar de GitHub repository gepusht.
 4. Ga naar de repository op GitHub en navigeer naar het tabblad "Pull Requests". Klik op de knop "New pull request" om een nieuw verzoek aan te maken.
-5. Controleer de wijzigingen en beschrijving opnieuw en klik op de knop "Create pull request" om het verzoek in te dienen.
+5. Om met het sluiten van de pull request de bijbehorende issue automatisch te laten sluiten, schrijf ergens in de beschrijving: `closes #<issuenr>`. Bijvoorbeeld: `closes #24`.
+6. Controleer de wijzigingen en beschrijving opnieuw en klik op de knop "Create pull request" om het verzoek in te dienen.
 
 Gefeliciteerd! Je hebt zojuist je eerste wijzigingen aan de Vue site van studievereniging Indicium gemaakt en een pull request ingediend. Nu is het wachten op de beoordeling en goedkeuring van je mede-ICT commissieleden. Veel succes met je verdere bijdragen aan het ICT-team van Indicium!
