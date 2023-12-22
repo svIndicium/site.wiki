@@ -2,9 +2,9 @@
 - Betreed op eigen risico: [Documentatie](https://www.conscribo.nl/files/connector/specificatieKoppeling.pdf)
 - https://www.conscribo.nl/api/
 
-Het komt erop neer dat je eerst via de API moet authenticeren met een soort van delegatie-account die toegang heeft tot het ledenbestand. Uit het authenticatie-request komt een `sessionId` terug, die vervolgens gebruikt moet worden als een soort van API key / cookie bij opeenvolgende requests, om informatie uit het ledenbestand op te halen of aan te passen.
+Het komt erop neer dat je eerst via de API met gebruikersnaam en wachtwoord moet authenticeren met een soort van delegatie-account die toegang heeft tot het ledenbestand. Uit het authenticatie-request komt een `sessionId` terug, die vervolgens gebruikt moet worden als een soort van API key / cookie bij opeenvolgende requests, om informatie uit het ledenbestand op te halen of aan te passen.
 
-Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer gelijktijdige sessies moeten er meerdere API-accounts komen en een systeem dat het bijhouden van sessies automatiseert. [Bijvoorbeeld zo](https://github.com/svIndicium/site/issues/23#issuecomment-1762783957).
+Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer gelijktijdige sessies moeten er meerdere API-accounts komen en een systeem dat het bijhouden van sessies automatiseert. [Bijvoorbeeld zo](https://github.com/svIndicium/site/issues/23#issuecomment-1762783957). Een session ID verloopt na 30 minuten van inactiviteit.
 
 De uiteindelijke commands zijn gewoon strings die in de JSON meegegeven worden.
 
@@ -35,16 +35,14 @@ POST request naar bovenstaande URL met:
 
 ### Multicommand JSON
 
-(`requests` object met daarin een `request`-lijst van `command` objecten):
+Dit maal een `requests` object met daarin een `request`-lijst van `command` objecten
 ```json
 {
    "requests":{
       "request":[
          {
-            "command":"auth",
-            "requestSequence":"1",
-            "user":"piet-test",
-            "pass":"V31l1gw@chtw00rd"
+            "command":"ping",
+            "requestSequence":"1"
          },
          {
             "command":"thisCommandShouldNotExist",
@@ -63,7 +61,7 @@ Voorbeeld van response op bovenstaande multicommand:
          {
             "requestSequence":1,
             "success":1,
-            "sessionId":"7sg9slnsa4"
+            "message":"pong"
          },
          {
             "requestSequence":2,
@@ -79,5 +77,52 @@ Voorbeeld van response op bovenstaande multicommand:
 }
 ```
 
+<br/>
+
+# Authenticatie
+
+**Request:**
+- `command`: `"authenticateWithUserAndPass"`
+- `userName`: String(50)
+- `passPhrase`: String(32)
+
+```json
+{
+   "request":{
+      "command":"authenticateWithUserAndPass",
+      "userName":"piet-test",
+      "passPhrase":"V31l1gw@chtw00rd"
+   }
+}
+```
+
+**Response:**
+- `success`: Int, 1 of 0
+- `sessionId`: String(40)
+
+
+```json
+{
+   "result":{
+      "success":1,
+      "sessionId":"7sg9slnsa4"
+   }
+}
+```
+
 De `sessionId` die hieruit komt rollen kan vanaf nu dus gebruikt worden in de `X-Conscribo-SessionId` header voor latere requests.
 
+of als `"success":0`:
+
+```json
+{
+   "result":{
+      "success":0,
+      "notifications":{
+         "notification":[
+            "<reden hier>"
+         ]
+      }
+   }
+}
+```
