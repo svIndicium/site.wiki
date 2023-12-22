@@ -81,7 +81,7 @@ Voorbeeld van response op bovenstaande multicommand:
 
 # Authenticatie
 
-**Request:**
+### Request
 - `command`: `"authenticateWithUserAndPass"`
 - `userName`: String(50)
 - `passPhrase`: String(32)
@@ -96,7 +96,7 @@ Voorbeeld van response op bovenstaande multicommand:
 }
 ```
 
-**Response:**
+### Response
 - `success`: Int, 1 of 0
 - `sessionId`: String(40)
 
