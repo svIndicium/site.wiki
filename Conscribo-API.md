@@ -1,4 +1,3 @@
-# Conscribo API
 
 - Betreed op eigen risico: [Documentatie](https://www.conscribo.nl/files/connector/specificatieKoppeling.pdf)
 - https://www.conscribo.nl/api/
