@@ -19,6 +19,7 @@ POST request naar bovenstaande URL met:
 - Twee HTTP headers (indien van toepassing):
 	1. `X-Conscribo-API-Version: <versienummer>`
 	2. `X-Conscribo-SessionId: <sessionId>`
+- De JSON
 
 ### Single command JSON
 
