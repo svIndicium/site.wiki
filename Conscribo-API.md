@@ -2,9 +2,11 @@
 - Betreed op eigen risico: [Documentatie](https://www.conscribo.nl/files/connector/specificatieKoppeling.pdf)
 - https://www.conscribo.nl/api/
 
-Het komt erop neer dat je eerst via de API moet authenticeren met een soort van delegatie-account die toegang heeft tot het ledenbestand. Uit het authenticatie-request komt een `sessionId` terug, die je vervolgens kan gebruiken als een soort van API key of cookie bij opeenvolgende requests, om informatie uit het ledenbestand op te halen of aan te passen.
+Het komt erop neer dat je eerst via de API moet authenticeren met een soort van delegatie-account die toegang heeft tot het ledenbestand. Uit het authenticatie-request komt een `sessionId` terug, die vervolgens gebruikt moet worden als een soort van API key / cookie bij opeenvolgende requests, om informatie uit het ledenbestand op te halen of aan te passen.
 
-Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer gelijktijdige sessies moet er een systeem komen dat het bijhouden van sessies automatiseert. [Bijvoorbeeld zo](https://github.com/svIndicium/site/issues/23#issuecomment-1762783957).
+Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer gelijktijdige sessies moeten er meerdere API-accounts komen en een systeem dat het bijhouden van sessies automatiseert. [Bijvoorbeeld zo](https://github.com/svIndicium/site/issues/23#issuecomment-1762783957).
+
+De uiteindelijke commands zijn gewoon strings die in de JSON meegegeven worden.
 
 
 # API basics
