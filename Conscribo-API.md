@@ -1,0 +1,82 @@
+# Conscribo API
+
+- Betreed op eigen risico: [Documentatie](https://www.conscribo.nl/files/connector/specificatieKoppeling.pdf)
+- https://www.conscribo.nl/api/
+
+Het komt erop neer dat je eerst via de API moet authenticeren met een soort van delegatie-account die toegang heeft tot het ledenbestand. Uit het authenticatie-request komt een `sessionId` terug, die je vervolgens kan gebruiken als een soort van API key of cookie bij opeenvolgende requests, om informatie uit het ledenbestand op te halen of aan te passen.
+
+Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer gelijktijdige sessies moet er een systeem komen dat het bijhouden van sessies automatiseert. [Bijvoorbeeld zo](https://github.com/svIndicium/site/issues/23#issuecomment-1762783957).
+
+
+# API basics
+
+JSON endpoint: `https://secure.conscribo.nl/svIndicium/request.json`
+
+### Request
+
+POST request naar bovenstaande URL met:
+- Twee HTTP headers (indien van toepassing):
+	1. `X-Conscribo-API-Version: <versienummer>`
+	2. `X-Conscribo-SessionId: <sessionId>`
+- In de JSON een `requestSequence` (let op: is een string) ter identificatie van de request in de response.
+
+### Single command JSON
+
+```json
+{
+   "request":{
+      "command":"testcommand",
+      "param1":123,
+      "param2":"abc"
+   }
+}
+```
+
+### Multicommand JSON
+
+(`requests` object met daarin een `request`-lijst van `command` objecten):
+```json
+{
+   "requests":{
+      "request":[
+         {
+            "command":"auth",
+            "requestSequence":"1",
+            "user":"piet-test",
+            "pass":"V31l1gw@chtw00rd"
+         },
+         {
+            "command":"thisCommandShouldNotExist",
+            "requestSequence":"2"
+         }
+      ]
+   }
+}
+```
+
+Voorbeeld van response op bovenstaande multicommand:
+```json
+{
+   "results":{
+      "result":[
+         {
+            "requestSequence":1,
+            "success":1,
+            "sessionId":"7sg9slnsa4"
+         },
+         {
+            "requestSequence":2,
+            "success":0,
+            "notifications":{
+               "notification":[
+                  "Command not found"
+               ]
+            }
+         }
+      ]
+   }
+}
+```
+
+De `sessionId` die hieruit komt rollen kan vanaf nu dus gebruikt worden in de `X-Conscribo-SessionId` header voor latere requests.
+
