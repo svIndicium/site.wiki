@@ -19,7 +19,6 @@ POST request naar bovenstaande URL met:
 - Twee HTTP headers (indien van toepassing):
 	1. `X-Conscribo-API-Version: <versienummer>`
 	2. `X-Conscribo-SessionId: <sessionId>`
-- In de JSON een `requestSequence` (let op: is een string) ter identificatie van de request in de response.
 
 ### Single command JSON
 
@@ -35,7 +34,8 @@ POST request naar bovenstaande URL met:
 
 ### Multicommand JSON
 
-Dit maal een `requests` object met daarin een `request`-lijst van `command` objecten
+Dit maal een `requests` object met daarin een `request`-lijst van commando objecten. Voeg nu ook een `requestSequence` toe (let op: is een string), ter identificatie van de desbetreffende request in de response.
+
 ```json
 {
    "requests":{
