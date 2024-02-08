@@ -21,6 +21,10 @@ class="x" -> class=X.
 :Class="x" -> class=Hello
 ```
 
+_Soms zie ik `function hello(){}` en soms een arrow function `const hello = () => {}` welke moet ik kiezen?_<br>
+Gebruik een gewone functie. Arrow functies zijn anoniem (je debugger werkt dan niet meer) en je controle op functies is ook minder. 
+Het kan soms korter zijn voor oneliners of binnen een timeout functie, maar zijn dus niet zo handig als je net begint met JS of voor de nieuwe mensen die aan deze website willen werken.   
+
 _Css kleuren niet goed?_<br>
 Andere studievereniging uitzoeken.
 
