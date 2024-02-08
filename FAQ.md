@@ -29,7 +29,7 @@ _Css kleuren niet goed?_<br>
 Andere studievereniging uitzoeken.
 
 _Mag ik dit?_<br>
-Ja alles mag en alles kan.
+Ja alles mag en alles kan (als het maar leesbaar blijft voor mensen die net beginnen met JS).
 
 _Kan het stuk?_<br>
 Gewoon commits maken en pushen.
