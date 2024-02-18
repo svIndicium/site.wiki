@@ -9,6 +9,29 @@ Conscribo staat maximaal 3 sessies per account tegelijkertijd toe, dus voor meer
 
 De uiteindelijke commands zijn gewoon strings die in de JSON meegegeven worden.
 
+# Insomnia collection
+
+[Insomnia_Conscribo-20240125.json](https://github.com/svIndicium/site/files/14320666/Insomnia_Conscribo-20240125.json)
+
+<details><summary><h3>Gebruik</h3></summary>
+<ol>
+  <li> Importeer in Insomnia / andere compatible REST API tester </li>
+  <li> Maak een `.env` bestand met daarin <code>CONSCRIBO_USER=&lt;username&gt;</code> en <code>CONSCRIBO_PASS=&lt;password&gt;</code> </li>
+  <li> Onder `Manage Environments`, pas de path aan van de twee environment variables zodat deze naar je `.env` bestand wijzen: 
+   <image src="https://github.com/svIndicium/site/assets/25852341/fc9ee894-1f2e-443d-a686-146ee18733d5">
+  </li>
+  <li> Alternatief kun je een andere environment kiezen met een interactieve prompt voor de username en password
+  <image src="https://github.com/svIndicium/site/assets/25852341/91564b9d-9253-4477-869b-4aa74a25ee2e"/>## 
+ </li>
+</ol>
+
+
+</details>
+
+
+
+
+
 
 # API basics
 
